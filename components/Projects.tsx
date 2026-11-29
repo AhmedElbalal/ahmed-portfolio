@@ -1,4 +1,6 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { PlayCircle, Code, ExternalLink, Github } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -7,6 +9,9 @@ import { Button } from './ui/Button'
 import './Projects.css'
 
 const Projects: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
   const featuredProjects = Array.isArray(projects) ? projects : []
 
   return (
@@ -19,7 +24,7 @@ const Projects: React.FC = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Real-World Projects
+          {tr("Real-World Projects")}
         </motion.h2>
 
         <motion.p
@@ -45,8 +50,8 @@ const Projects: React.FC = () => {
             >
               <div className="project-header">
                 <div className="project-meta">
-                  <div className="project-category">{project.category ?? 'Project'}</div>
-                  <h3>{project.title ?? 'Untitled Project'}</h3>
+                  <div className="project-category">{tr(project.category ?? 'Project')}</div>
+                  <h3>{tr(project.title ?? 'Untitled Project')}</h3>
                 </div>
                 <div className="project-links">
                   <a
@@ -86,35 +91,35 @@ const Projects: React.FC = () => {
                     href={project.liveUrl ?? '#'}
                     target="_blank"
                   >
-                    Live Demo
+                    {tr("Live Demo")}
                   </Button>
                 </div>
               </div>
 
               <div className="project-body">
-                <p className="project-description">{project.description ?? ''}</p>
+                <p className="project-description">{tr(project.description ?? '')}</p>
 
                 <div className="project-case-study">
                   <div className="case-study-section">
-                    <h4>🚀 Technical Challenge</h4>
-                    <p>{project.challenge ?? ''}</p>
+                    <h4>🚀 {tr("Technical Challenge")}</h4>
+                    <p>{tr(project.challenge ?? '')}</p>
                   </div>
                   <div className="case-study-section">
-                    <h4>💡 My Solution</h4>
-                    <p>{project.solution ?? ''}</p>
+                    <h4>💡 {tr("My Solution")}</h4>
+                    <p>{tr(project.solution ?? '')}</p>
                   </div>
                   <div className="case-study-section">
-                    <h4>📋 What I Built</h4>
+                    <h4>📋 {tr("What I Built")}</h4>
                     <ul className="results-list">
                       {(project.results ?? []).map((result, idx) => (
-                        <li key={idx}>{result}</li>
+                        <li key={idx}>{tr(result)}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
 
                 <div className="project-tech-stack">
-                  <h4>🛠️ Technology Stack</h4>
+                  <h4>🛠️ {tr("Technology Stack")}</h4>
                   <div className="tech-tags">
                     {(project.technologies ?? []).map((tech, idx) => (
                       <span key={idx} className="tech-tag">
@@ -131,7 +136,7 @@ const Projects: React.FC = () => {
                     href={project.liveUrl ?? '#'}
                     target="_blank"
                   >
-                    View Live
+                    {tr("View Live")}
                   </Button>
                   <Button
                     variant="outline"
@@ -139,7 +144,7 @@ const Projects: React.FC = () => {
                     href={project.githubUrl ?? '#'}
                     target="_blank"
                   >
-                    Source Code
+                    {tr("Source Code")}
                   </Button>
                 </div>
               </div>
@@ -154,15 +159,15 @@ const Projects: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
           viewport={{ once: true }}
         >
-          <h3>Want to see more?</h3>
-          <p>Check out my GitHub for additional projects, contributions, and code samples.</p>
+          <h3>{tr("Want to see more?")}</h3>
+          <p>{tr("Check out my GitHub for additional projects, contributions, and code samples.")}</p>
           <Button
             variant="primary"
             icon={Github}
             href="https://github.com/AhmedElbalal"
             target="_blank"
           >
-            Visit My GitHub
+            {tr("Visit My GitHub")}
           </Button>
         </motion.div>
       </div>
