@@ -278,3 +278,11 @@
  }
  .reference-artwork {z-index:1!important;}
 }
+
+
+/* Keep the luminous vortex BEHIND the artwork, never over Ahmed's face. */
+.cinematic-reference-hero .reference-vortex { z-index:0!important; mix-blend-mode:normal!important; opacity:.95!important; }
+.cinematic-reference-hero .reference-artwork { z-index:1!important; }
+.cinematic-reference-hero .reference-glow { z-index:2!important; opacity:.25; pointer-events:none; }
+.cinematic-reference-hero .reference-skills { z-index:4!important; }
+.cinematic-reference-hero .reference-cta { z-index:5!important; }
