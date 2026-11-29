@@ -65,3 +65,6 @@
   .hero-stats { gap: 16px; }
   .hero-btns { gap: 8px; }
 }
+
+/* The reference artwork already contains its own composition: keep it stationary. */
+.hero-image .cinematic-person { transform: none !important; opacity: 1 !important; animation: none !important; }
