@@ -1,0 +1,13 @@
+.cinematic-scene{position:relative;width:100%;height:510px;isolation:isolate;overflow:hidden;border-radius:28px;background:radial-gradient(ellipse at 50% 48%,#4934ab 0%,#182359 27%,#0a102d 56%,#050a18 100%);box-shadow:inset 0 0 80px #0009,0 25px 80px #060b2a55}
+.cinematic-vortex{position:absolute;inset:-35%;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 26px,#5669ff33 28px 31px,transparent 35px 61px);transform:rotate(-18deg);animation:vortex-turn 24s linear infinite}
+.cinematic-light{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,#b5b8ff9c 0%,#7258f85a 11%,transparent 43%);filter:blur(15px)}
+.cinematic-orbits{position:absolute;inset:9%;border:2px solid #887aff40;border-radius:50%;transform:rotateX(62deg) rotate(-28deg);box-shadow:0 0 30px #625eff88,inset 0 0 30px #625eff55}
+.cinematic-person{position:absolute;z-index:3;inset:12% 25% 8%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 25px #0009)}
+.cinematic-portrait{height:100%;width:100%;object-fit:contain;object-position:center}
+.cinematic-portrait-hidden{display:none}
+.cinematic-placeholder{font-size:clamp(7rem,18vw,14rem);color:#d5d5ff;text-shadow:0 0 60px #7d65ff}
+.cinematic-skill{position:absolute;z-index:4;padding:9px 13px;border:1px solid #8a90ff88;border-radius:12px;background:#0d1746d9;backdrop-filter:blur(12px);box-shadow:0 0 22px #554fff55;color:#e7f3ff;font-weight:700;font-size:clamp(.65rem,1vw,.85rem);white-space:nowrap}
+.cinematic-skill-1{top:14%;left:8%}.cinematic-skill-2{top:12%;right:7%}.cinematic-skill-3{top:37%;left:3%}.cinematic-skill-4{top:34%;right:4%}.cinematic-skill-5{top:61%;left:6%}.cinematic-skill-6{top:66%;right:5%}.cinematic-skill-7{bottom:8%;left:22%}.cinematic-skill-8{top:5%;left:41%}.cinematic-skill-9{bottom:10%;right:20%}
+@keyframes vortex-turn{to{transform:rotate(342deg)}}
+@media(max-width:768px){.cinematic-scene{height:350px}.cinematic-person{inset:12% 20% 9%}.cinematic-skill{padding:6px 8px;font-size:.65rem}.cinematic-skill-7{left:8%}.cinematic-skill-9{right:9%}}
+@media(prefers-reduced-motion:reduce){.cinematic-vortex{animation:none}.cinematic-skill,.cinematic-person{transition:none}}

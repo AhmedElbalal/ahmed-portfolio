@@ -1,6 +1,7 @@
 'use client'
 
 import { Coffee, Rocket, Code, Users, Target } from 'lucide-react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Button } from './ui/Button'
 import './About.css'
@@ -28,14 +29,14 @@ const About: React.FC = () => {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <img
+              <Image
                 src="/images/profile.png"
                 alt="Ahmed Elbalal - Frontend Developer"
                 className="profile-image"
-                onError={(e) => {
-                  e.currentTarget.src =
-                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80'
-                }}
+                width={400}
+                height={400}
+                sizes="(max-width: 768px) 75vw, 400px"
+                quality={70}
               />
             </motion.div>
 

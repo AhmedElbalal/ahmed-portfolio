@@ -1,123 +1,33 @@
 'use client'
 
-import { Rocket, Download, Send, Github } from 'lucide-react'
-import { TypeAnimation } from 'react-type-animation'
-import { motion } from 'framer-motion'
-import { heroStats } from '@/data/portfolioData'
-import { Button } from './ui/Button'
 import './Hero.css'
+import Image from 'next/image'
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.3, staggerChildren: 0.2 },
-  },
-}
+const artwork = '/images/file_00000000759481f6961083a940c502d8.png'
 
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: 'spring', stiffness: 100 },
-  },
-}
-
-const floatingVariants = {
-  animate: {
-    y: [0, -20, 0],
-    rotate: [0, 5, 0],
-    transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-  },
-}
-
-export const Hero: React.FC = () => {
-  return (
-    <section id="home" className="hero">
-      <div className="container">
-        <motion.div
-          className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.h1 variants={itemVariants}>
-            <span>Frontend </span>
-            <TypeAnimation
-              sequence={['Engineer', 2000, 'Developer', 2000]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="type-animation"
-            />
-          </motion.h1>
-
-          <motion.p className="hero-subtitle" variants={itemVariants}>
-            Building scalable, performant web applications with React, TypeScript & Node.js
-          </motion.p>
-
-          <motion.div className="hero-stats" variants={itemVariants}>
-            {heroStats.map((stat, index) => (
-              <div key={index} className="stat">
-                <span className="stat-number">{stat.number}</span>
-                <span className="stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.div className="hero-btns" variants={itemVariants}>
-            <Button variant="primary" icon={Rocket} href="#projects">
-              View My Work
-            </Button>
-            <Button
-              variant="secondary"
-              icon={Download}
-              href="https://drive.google.com/file/d/1hH-8mcSikhdcuZftN347T6YlyJg75Lti/view?usp=drive_link"
-            >
-              Download Resume
-            </Button>
-            <Button variant="outline" icon={Github} href="https://github.com/AhmedElbalal">
-              GitHub
-            </Button>
-            <Button variant="outline" icon={Send} href="#contact">
-              Let&apos;s Connect
-            </Button>
-          </motion.div>
-        </motion.div>
-      </div>
-
-      <div className="hero-image">
-        <div className="floating-elements">
-          <motion.div className="floating-element react" variants={floatingVariants} animate="animate">
-            <i className="fab fa-react"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element typescript"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 2 }}
-          >
-            <i className="fab fa-js"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element node"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 4 }}
-          >
-            <i className="fab fa-node-js"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element aws"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 6 }}
-          >
-            <i className="fab fa-aws"></i>
-          </motion.div>
+export const Hero = () => (
+  <section id="home" className="hero hero-recruiter" aria-labelledby="hero-heading">
+    <div className="hero-recruiter-art" role="img" aria-label="Ahmed Elbalal floating in a glowing purple technology universe with skill logos">
+      <Image src={artwork} alt="" width={1774} height={887} priority quality={75} sizes="(max-width: 900px) 100vw, 100vw" />
+    </div>
+    <div className="hero-recruiter-shade" aria-hidden="true" />
+    <div className="container hero-recruiter-container">
+      <div className="hero-recruiter-copy">
+        <h1 id="hero-heading">Frontend <span>Engineer</span></h1>
+        <p className="hero-recruiter-subtitle">Building scalable, performant web applications with React, TypeScript &amp; Node.js.</p>
+        <div className="hero-recruiter-stats" aria-label="Portfolio highlights">
+          <div><strong>6+</strong><span>Projects Built</span></div>
+          <div><strong>2+</strong><span>Years Experience</span></div>
+        </div>
+        <div className="hero-recruiter-actions">
+          <a className="hero-recruiter-primary" href="#projects">View My Work <span aria-hidden="true">↗</span></a>
+          <a className="hero-recruiter-secondary" href="https://drive.google.com/file/d/1hH-8mcSikhdcuZftN347T6YlyJg75Lti/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download Resume <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="hero-recruiter-links">
+          <a href="https://github.com/AhmedElbalal" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="#contact">Let's Connect ↗</a>
         </div>
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)
