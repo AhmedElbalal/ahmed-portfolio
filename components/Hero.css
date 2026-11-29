@@ -297,3 +297,31 @@
 @media (max-width:900px) {
  .cinematic-reference-hero .reference-artwork { animation:none !important; transform:none !important; }
 }
+
+/* Uploaded 17:06 vortex reference: fixed photographic tunnel background.
+   The uploaded phone screenshot has black bars above/below the central
+   691x392 artwork; scale its full height by ~3.92 to frame the artwork. */
+.cinematic-reference-hero {
+  background: #030519 !important;
+}
+.cinematic-reference-hero .reference-artwork {
+  z-index: 0 !important;
+  inset: 0 !important;
+  background-image: url('/images/Screenshot_2026-11-29-17-06-18-618_com.openai.chatgpt.jpg') !important;
+  background-size: 100% 392% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  animation: none !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+}
+.cinematic-reference-hero .reference-vortex,
+.cinematic-reference-hero .reference-glow { display: none !important; }
+.cinematic-reference-hero .reference-skills { z-index: 4 !important; }
+.cinematic-reference-hero .reference-cta { z-index: 5 !important; }
+@media (max-width: 900px) {
+  .cinematic-reference-hero .reference-artwork {
+    background-size: 100% 392% !important;
+    background-position: center center !important;
+  }
+}
