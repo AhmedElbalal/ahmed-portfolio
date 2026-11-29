@@ -6,7 +6,6 @@ import { motion } from 'framer-motion'
 import { heroStats } from '@/data/portfolioData'
 import { Button } from './ui/Button'
 import './Hero.css'
-import { CinematicFall } from './CinematicFall'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -88,7 +87,6 @@ export const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className="hero-image"><CinematicFall /></div>
     </section>
   )
 }
