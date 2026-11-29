@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import { heroStats } from '@/data/portfolioData'
 import { Button } from './ui/Button'
 import './Hero.css'
+import { CinematicFall } from './CinematicFall'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -87,37 +88,7 @@ export const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <div className="hero-image">
-        <div className="floating-elements">
-          <motion.div className="floating-element react" variants={floatingVariants} animate="animate">
-            <i className="fab fa-react"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element typescript"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 2 }}
-          >
-            <i className="fab fa-js"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element node"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 4 }}
-          >
-            <i className="fab fa-node-js"></i>
-          </motion.div>
-          <motion.div
-            className="floating-element aws"
-            variants={floatingVariants}
-            animate="animate"
-            transition={{ delay: 6 }}
-          >
-            <i className="fab fa-aws"></i>
-          </motion.div>
-        </div>
-      </div>
+      <div className="hero-image"><CinematicFall /></div>
     </section>
   )
 }
