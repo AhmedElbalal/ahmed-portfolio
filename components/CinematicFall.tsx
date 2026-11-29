@@ -23,7 +23,7 @@ export function CinematicFall() {
         aria-hidden="true"
       >
         <img
-          src="/images/ahmed-falling.webp"
+          src="/images/file_00000000084081f6acf29826e7e1f631.png"
           alt=""
           onLoad={() => setImageLoaded(true)}
           onError={() => setImageLoaded(false)}
