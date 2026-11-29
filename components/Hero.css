@@ -286,3 +286,14 @@
 .cinematic-reference-hero .reference-glow { z-index:2!important; opacity:.25; pointer-events:none; }
 .cinematic-reference-hero .reference-skills { z-index:4!important; }
 .cinematic-reference-hero .reference-cta { z-index:5!important; }
+
+/* 2026-11-29: Use the supplied reference artwork as a STATIC backdrop.
+   Disable the synthetic vortex and all full-background motion. Skill cards
+   remain independently animated by Framer Motion. A separate transparent
+   portrait asset is still needed for genuine independent body motion. */
+.cinematic-reference-hero .reference-vortex { display:none !important; animation:none !important; }
+.cinematic-reference-hero .reference-artwork { animation:none !important; transform:none !important; mix-blend-mode:normal !important; }
+.cinematic-reference-hero .reference-glow { display:none !important; animation:none !important; }
+@media (max-width:900px) {
+ .cinematic-reference-hero .reference-artwork { animation:none !important; transform:none !important; }
+}
