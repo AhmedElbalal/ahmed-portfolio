@@ -138,3 +138,40 @@
 @media(prefers-reduced-motion:reduce){
  .reference-artwork,.reference-glow {animation:none!important;}
 }
+
+/* Mobile composition: fit the entire person rather than cropping a landscape
+   image with cover. Place animated logo cards around the centered subject. */
+.cinematic-reference-hero {background:radial-gradient(ellipse at 55% 49%,#17134b 0%,#080a25 55%,#03050f 100%)!important;}
+.reference-vortex {
+ position:absolute;z-index:0;top:17%;left:50%;width:min(82vw,800px);aspect-ratio:1;
+ transform:translateX(-50%);border-radius:50%;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at center,transparent 0 29px,#5440c341 30px 32px,transparent 33px 54px),
+ radial-gradient(circle,#4835cb8c 0%,#18105069 39%,transparent 70%);
+ box-shadow:0 0 100px #4734bf3a;animation:vortex-turn 45s linear infinite;
+}
+@keyframes vortex-turn {from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
+.reference-artwork {background-size:contain!important;background-position:center center!important;z-index:1;animation:reference-breathe 9s ease-in-out infinite alternate;}
+.reference-glow {z-index:2;}
+.reference-skills {z-index:4;}
+.reference-skill {
+ display:inline-flex!important;align-items:center;gap:9px;
+ padding:10px 15px!important;font-size:clamp(12px,1.2vw,16px)!important;
+ border:1px solid #8278f4aa!important;background:#0a1039e6!important;
+ box-shadow:0 0 24px #6d4cdd80!important;
+}
+.reference-skill img {display:block;width:25px;height:25px;object-fit:contain;filter:drop-shadow(0 0 5px #a4b5ff77);}
+.reference-cta {z-index:6;}
+@media(max-width:900px) {
+ .cinematic-reference-hero {height:100svh!important;min-height:100svh!important;}
+ .reference-vortex {width:115vw;top:29%;left:50%;}
+ .reference-artwork {background-size:contain!important;background-position:center 45%!important;animation:reference-breathe 12s ease-in-out infinite alternate;}
+ .reference-skill {padding:7px 9px!important;font-size:11px!important;gap:6px;}
+ .reference-skill img {width:19px;height:19px;}
+ .skill-react {left:3%;top:26%}.skill-typescript {left:25%;top:19%}
+ .skill-javascript {left:2%;top:43%}.skill-next {left:5%;top:59%}
+ .skill-tailwind {right:4%;top:27%}.skill-git {right:3%;top:18%}
+ .skill-rest {right:3%;top:45%}.skill-html {right:4%;top:60%}
+ .skill-css {right:20%;top:72%}
+ .reference-cta {bottom:7%;}
+}
+@media(prefers-reduced-motion:reduce){.reference-vortex{animation:none!important;}}
