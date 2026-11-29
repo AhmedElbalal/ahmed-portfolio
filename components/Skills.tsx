@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { skills } from '@/data/portfolioData'
 import './Skills.css'
@@ -32,39 +31,6 @@ const skillVariants = {
 }
 
 const Skills: React.FC = () => {
-  const skillRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const progressBar = entry.target as HTMLDivElement
-            const level = progressBar.dataset.level
-            if (level) {
-              setTimeout(() => {
-                progressBar.style.width = `${level}%`
-              }, 200)
-            }
-            observer.unobserve(progressBar)
-          }
-        })
-      },
-      { threshold: 0.3, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    skillRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref)
-    })
-
-    return () => {
-      skillRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref)
-      })
-    }
-  }, [])
-
-  skillRefs.current = []
 
   return (
     <section id="skills" className="skills-section">
@@ -86,29 +52,18 @@ const Skills: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          {skills.map((category, categoryIndex) => (
+          {skills.map((category) => (
             <motion.div
               key={category.category}
               className="skill-category"
               variants={categoryVariants}
             >
               <h3>{category.category}</h3>
-              {category.items.map((skill, skillIndex) => (
+              {category.items.map((skill) => (
                 <motion.div key={skill.name} className="skill-level" variants={skillVariants}>
                   <div className="skill-header">
                     <span className="skill-name">{skill.name}</span>
-                    <span className="skill-percentage">{skill.level}%</span>
-                  </div>
-                  <div className="level-bar">
-                    <div
-                      ref={(el) => {
-                        skillRefs.current[categoryIndex * category.items.length + skillIndex] = el
-                      }}
-                      className="level-progress"
-                      data-level={skill.level}
-                      data-skill-name={skill.name}
-                      style={{ width: '0%' }}
-                    />
+
                   </div>
                 </motion.div>
               ))}
