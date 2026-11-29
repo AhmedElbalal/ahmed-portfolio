@@ -325,3 +325,37 @@
     background-position: center center !important;
   }
 }
+
+
+/* Static reference artwork: preserve every pixel and disable all movement. */
+.hero.static-reference-hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: #03030a !important;
+}
+.hero.static-reference-hero::before,
+.hero.static-reference-hero::after { content: none !important; }
+.static-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100svh;
+  object-fit: contain;
+  object-position: center;
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  .hero.static-reference-hero { min-height: 100svh !important; padding: 0 !important; }
+  .static-reference-image { width: 100%; height: auto; max-height: 100svh; object-fit: contain; }
+}
