@@ -2,6 +2,7 @@
 // No "use client" here intentionally
 
 import dynamic from 'next/dynamic'
+import { LanguageProvider } from '@/components/LanguageProvider'
 import LazyTechSphere from '@/components/LazyTechSphere'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
@@ -18,7 +19,7 @@ const Contact = dynamic(() => import('@/components/Contact'))
 
 export default function Home() {
   return (
-    <main className="App">
+    <LanguageProvider><main className="App">
       <Particles />
       <Header />
       <Hero />
@@ -30,6 +31,6 @@ export default function Home() {
       <Contact />
       <Footer />
       <WhatsAppButton />
-    </main>
+    </main></LanguageProvider>
   )
 }
