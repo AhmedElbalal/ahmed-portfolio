@@ -4,8 +4,9 @@ import { translations, type Language } from '@/lib/translations'
 const LanguageContext = createContext<{language: Language; setLanguage: (language: Language) => void}>({language:'en',setLanguage:()=>{}})
 export function LanguageProvider({children}:{children:ReactNode}) {
  const [language,setLanguage]=useState<Language>('en')
- useEffect(()=>{const saved=window.localStorage.getItem('portfolio-language');if(saved==='fr'||saved==='en')setLanguage(saved)},[])
- useEffect(()=>{document.documentElement.lang=language;window.localStorage.setItem('portfolio-language',language)},[language])
+ const [hydrated,setHydrated]=useState(false)
+ useEffect(()=>{const saved=window.localStorage.getItem('portfolio-language');if(saved==='fr'||saved==='en')setLanguage(saved);setHydrated(true)},[])
+ useEffect(()=>{if(!hydrated)return;document.documentElement.lang=language;window.localStorage.setItem('portfolio-language',language)},[language,hydrated])
  return <LanguageContext.Provider value={{language,setLanguage}}>{children}</LanguageContext.Provider>
 }
 export function useLanguage(){const {language,setLanguage}=useContext(LanguageContext);return {language,setLanguage,t:translations[language]}}
