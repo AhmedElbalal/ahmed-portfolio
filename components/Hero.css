@@ -34,23 +34,77 @@
 .hero-recruiter-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px; }
 .hero-recruiter-links a { color: #dbe7ff; font-size: .9rem; text-underline-offset: 4px; }
 .hero-recruiter a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* Mobile-first: preserve the full 2:1 artwork and keep real CTAs visible.
+   Header is fixed (76px); the art must not sit underneath it. */
 @media (max-width: 900px) {
-  .hero.hero-recruiter { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 0; padding: 0 0 40px; }
-  .hero-recruiter-art { position: relative; inset: auto; width: 100%; aspect-ratio: 2 / 1; z-index: 0; }
-  .hero-recruiter-art img { width: 100%; height: 100%; object-fit: contain; }
+  .hero.hero-recruiter {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 76px 0 42px;
+    background: #050714;
+    overflow: clip;
+  }
+  .hero-recruiter-art {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    flex: 0 0 auto;
+    overflow: hidden;
+  }
+  .hero-recruiter-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
   .hero-recruiter-shade { display: none; }
-  .hero-recruiter-container { width: 100%; padding-top: 22px; }
-  .hero-recruiter-copy { max-width: 620px; padding: 0; }
-  .hero-recruiter h1 { font-size: clamp(2.3rem, 8vw, 3.4rem); margin-bottom: 14px; }
-  .hero-recruiter-subtitle { margin-bottom: 19px; }
-  .hero-recruiter-stats { margin-bottom: 22px; }
+  .hero-recruiter-container {
+    width: 100%;
+    max-width: 680px;
+    padding: 22px 22px 0;
+    margin: 0 auto;
+  }
+  .hero-recruiter-copy { max-width: 100%; padding: 0; }
+  .hero-recruiter-eyebrow { font-size: .9rem; margin-bottom: 7px; }
+  .hero-recruiter h1 {
+    font-size: clamp(2.1rem, 7.5vw, 3.2rem);
+    line-height: 1.12;
+    margin: 0 0 12px;
+    overflow-wrap: normal;
+  }
+  .hero-recruiter-subtitle {
+    font-size: .98rem;
+    line-height: 1.55;
+    margin: 0 0 19px;
+  }
+  .hero-recruiter-stats { gap: clamp(20px, 7vw, 45px); margin-bottom: 22px; }
+  .hero-recruiter-stats strong { font-size: 1.9rem; }
+  .hero-recruiter-stats span { font-size: .68rem; }
+  .hero-recruiter-actions { gap: 10px; }
+  .hero-recruiter-actions a {
+    min-height: 48px;
+    padding: 12px 17px;
+    font-size: .84rem;
+  }
+  .hero-recruiter-links { margin-top: 18px; gap: 22px; }
 }
 @media (max-width: 480px) {
-  .hero-recruiter-art { margin-top: 0; aspect-ratio: 2 / 1; }
-  .hero-recruiter-container { padding-left: 18px; padding-right: 18px; }
-  .hero-recruiter-stats { gap: 24px; }
-  .hero-recruiter-stats strong { font-size: 1.9rem; }
-  .hero-recruiter-actions a { flex: 1 1 100%; }
+  .hero.hero-recruiter { padding-top: 72px; }
+  .hero-recruiter-container { padding: 20px 20px 0; }
+  .hero-recruiter h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .hero-recruiter-stats { justify-content: space-between; gap: 12px; }
+  .hero-recruiter-actions { flex-direction: column; }
+  .hero-recruiter-actions a { width: 100%; }
+}
+@media (max-width: 350px) {
+  .hero-recruiter h1 { font-size: 1.95rem; }
+  .hero-recruiter-stats span { font-size: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-recruiter-actions a { transition: none; }
