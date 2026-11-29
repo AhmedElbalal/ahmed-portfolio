@@ -12,7 +12,6 @@ export const Hero = () => (
     <div className="hero-recruiter-shade" aria-hidden="true" />
     <div className="container hero-recruiter-container">
       <div className="hero-recruiter-copy">
-        <p className="hero-recruiter-eyebrow">Hi, I'm Ahmed Elbalal</p>
         <h1 id="hero-heading">Frontend <span>Engineer</span></h1>
         <p className="hero-recruiter-subtitle">Building scalable, performant web applications with React, TypeScript &amp; Node.js.</p>
         <div className="hero-recruiter-stats" aria-label="Portfolio highlights">
