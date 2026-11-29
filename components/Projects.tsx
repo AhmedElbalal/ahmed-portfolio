@@ -1,13 +1,13 @@
 'use client'
 
-import { PlayCircle, Code, ExternalLink, Github, Users, Zap } from 'lucide-react'
+import { PlayCircle, Code, ExternalLink, Github } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { projects } from '@/data/portfolioData'
 import { Button } from './ui/Button'
 import './Projects.css'
 
 const Projects: React.FC = () => {
-  const featuredProjects = Array.isArray(projects) ? projects.slice(0, 3) : []
+  const featuredProjects = Array.isArray(projects) ? projects : []
 
   return (
     <section id="projects" className="projects">
@@ -47,16 +47,6 @@ const Projects: React.FC = () => {
                 <div className="project-meta">
                   <div className="project-category">{project.category ?? 'Project'}</div>
                   <h3>{project.title ?? 'Untitled Project'}</h3>
-                  <div className="project-metrics">
-                    <div className="metric">
-                      <Zap size={16} />
-                      <span>{project.performance ?? 'N/A'} Score</span>
-                    </div>
-                    <div className="metric">
-                      <Users size={16} />
-                      <span>{project.users ?? 'Demo'}</span>
-                    </div>
-                  </div>
                 </div>
                 <div className="project-links">
                   <a
@@ -114,7 +104,7 @@ const Projects: React.FC = () => {
                     <p>{project.solution ?? ''}</p>
                   </div>
                   <div className="case-study-section">
-                    <h4>📈 Key Results</h4>
+                    <h4>📋 What I Built</h4>
                     <ul className="results-list">
                       {(project.results ?? []).map((result, idx) => (
                         <li key={idx}>{result}</li>

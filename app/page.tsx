@@ -22,10 +22,10 @@ export default function Home() {
       <Particles />
       <Header />
       <Hero />
-      <LazyTechSphere />
       <About />
       <Experience />
       <Projects />
+      <LazyTechSphere />
       <Skills />
       <Contact />
       <Footer />
