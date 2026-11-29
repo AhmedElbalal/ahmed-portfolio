@@ -1,13 +1,14 @@
 'use client'
 
 import './Hero.css'
+import Image from 'next/image'
 
 const artwork = '/images/file_00000000759481f6961083a940c502d8.png'
 
 export const Hero = () => (
   <section id="home" className="hero hero-recruiter" aria-labelledby="hero-heading">
     <div className="hero-recruiter-art" role="img" aria-label="Ahmed Elbalal floating in a glowing purple technology universe with skill logos">
-      <img src={artwork} alt="" fetchPriority="high" />
+      <Image src={artwork} alt="" width={1774} height={887} priority quality={75} sizes="(max-width: 900px) 100vw, 100vw" />
     </div>
     <div className="hero-recruiter-shade" aria-hidden="true" />
     <div className="container hero-recruiter-container">
