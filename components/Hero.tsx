@@ -1,92 +1,44 @@
 'use client'
 
-import { Rocket, Download, Send, Github } from 'lucide-react'
-import { TypeAnimation } from 'react-type-animation'
-import { motion } from 'framer-motion'
-import { heroStats } from '@/data/portfolioData'
-import { Button } from './ui/Button'
+import { motion, useReducedMotion } from 'framer-motion'
 import './Hero.css'
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { delayChildren: 0.3, staggerChildren: 0.2 },
-  },
-}
-
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: 'spring', stiffness: 100 },
-  },
-}
-
-const floatingVariants = {
-  animate: {
-    y: [0, -20, 0],
-    rotate: [0, 5, 0],
-    transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-  },
-}
+const floatingSkills = [
+  { label: 'React', className: 'skill-react' },
+  { label: 'TypeScript', className: 'skill-typescript' },
+  { label: 'JavaScript', className: 'skill-javascript' },
+  { label: 'Next.js', className: 'skill-next' },
+  { label: 'Tailwind CSS', className: 'skill-tailwind' },
+  { label: 'Git & GitHub', className: 'skill-git' },
+  { label: 'REST APIs', className: 'skill-rest' },
+  { label: 'HTML5', className: 'skill-html' },
+  { label: 'CSS3', className: 'skill-css' },
+]
 
 export const Hero: React.FC = () => {
+  const reducedMotion = useReducedMotion()
   return (
-    <section id="home" className="hero">
-      <div className="container">
-        <motion.div
-          className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.h1 variants={itemVariants}>
-            <span>Frontend </span>
-            <TypeAnimation
-              sequence={['Engineer', 2000, 'Developer', 2000]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="type-animation"
-            />
-          </motion.h1>
-
-          <motion.p className="hero-subtitle" variants={itemVariants}>
-            Building scalable, performant web applications with React, TypeScript & Node.js
-          </motion.p>
-
-          <motion.div className="hero-stats" variants={itemVariants}>
-            {heroStats.map((stat, index) => (
-              <div key={index} className="stat">
-                <span className="stat-number">{stat.number}</span>
-                <span className="stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </motion.div>
-
-          <motion.div className="hero-btns" variants={itemVariants}>
-            <Button variant="primary" icon={Rocket} href="#projects">
-              View My Work
-            </Button>
-            <Button
-              variant="secondary"
-              icon={Download}
-              href="https://drive.google.com/file/d/1hH-8mcSikhdcuZftN347T6YlyJg75Lti/view?usp=drive_link"
-            >
-              Download Resume
-            </Button>
-            <Button variant="outline" icon={Github} href="https://github.com/AhmedElbalal">
-              GitHub
-            </Button>
-            <Button variant="outline" icon={Send} href="#contact">
-              Let&apos;s Connect
-            </Button>
-          </motion.div>
-        </motion.div>
+    <section id="home" className="hero cinematic-reference-hero" aria-label="Ahmed Elbalal, Frontend Developer">
+      <h1 className="hero-visually-hidden">Ahmed Elbalal — Frontend Developer</h1>
+      <div className="reference-artwork" aria-hidden="true" />
+      <div className="reference-glow" aria-hidden="true" />
+      <div className="reference-skills" aria-label="Frontend development skills">
+        {floatingSkills.map(({ label, className }, index) => (
+          <motion.span
+            key={label}
+            className={`reference-skill ${className}`}
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.8 }}
+            animate={reducedMotion ? { opacity: 1 } : {
+              opacity: [0.65, 1, 0.75, 1],
+              y: [0, -12 - index % 3 * 3, 5, 0],
+              rotate: [0, index % 2 ? 4 : -4, 0],
+              scale: [0.96, 1.06, 1],
+            }}
+            transition={{ duration: 5 + index % 3, delay: index * 0.15, repeat: reducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+          >{label}</motion.span>
+        ))}
       </div>
-
+      <a className="reference-cta" href="#projects">Explore My Work →</a>
     </section>
   )
 }
