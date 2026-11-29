@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
             <ul>
               {['Home', 'About', 'Experience', 'Projects', 'Skills', 'Contact'].map((item) => (
                 <li key={item}>
-                  <a href={`#${item.toLowerCase()}`}>{tr(item)}</a>
+                  <a href={`#${item.toLowerCase()}`}>{language === 'fr' ? ['Accueil','À propos','Expérience','Projets','Compétences','Contact'][['Home','About','Experience','Projects','Skills','Contact'].indexOf(item)] : item}</a>
                 </li>
               ))}
             </ul>
