@@ -257,3 +257,24 @@
  to{transform:translate(-50%,-50%) rotate(360deg)}
 }
 @media(prefers-reduced-motion:reduce){.reference-vortex{animation:none!important;}}
+
+/* High-visibility luminous tunnel: overlay the original dark portrait rather
+   than hiding the galaxy behind an opaque image. */
+.reference-vortex {
+ z-index:3!important;
+ background-image:url('/images/luminous-vortex.svg')!important;
+ background-size:contain!important;
+ mix-blend-mode:screen!important;
+ opacity:.92!important;
+ pointer-events:none!important;
+}
+.reference-glow {z-index:2!important;pointer-events:none!important;}
+.reference-skills {z-index:5!important;}
+.reference-cta {z-index:6!important;}
+@media(max-width:900px){
+ .reference-vortex {
+  width:125vw!important;top:46%!important;left:50%!important;
+  opacity:.82!important;
+ }
+ .reference-artwork {z-index:1!important;}
+}
