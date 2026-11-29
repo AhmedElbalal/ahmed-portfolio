@@ -34,8 +34,7 @@ const Projects: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          From e-commerce platforms to analytics dashboards — built with modern technologies and
-          best practices
+          {tr('From e-commerce platforms to analytics dashboards — built with modern technologies and best practices')}
         </motion.p>
 
         <div className="projects-grid">
