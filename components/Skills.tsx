@@ -1,4 +1,6 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { motion } from 'framer-motion'
 import { skills } from '@/data/portfolioData'
@@ -31,6 +33,9 @@ const skillVariants = {
 }
 
 const Skills: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
 
   return (
     <section id="skills" className="skills-section">
@@ -42,7 +47,7 @@ const Skills: React.FC = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Technical Expertise
+          {tr('Technical Expertise')}
         </motion.h2>
 
         <motion.div
@@ -54,13 +59,13 @@ const Skills: React.FC = () => {
         >
           {skills.map((category) => (
             <motion.div
-              key={category.category}
+              key={tr(category.category)}
               className="skill-category"
               variants={categoryVariants}
             >
               <h3>{category.category}</h3>
               {category.items.map((skill) => (
-                <motion.div key={skill.name} className="skill-level" variants={skillVariants}>
+                <motion.div key={tr(skill.name)} className="skill-level" variants={skillVariants}>
                   <div className="skill-header">
                     <span className="skill-name">{skill.name}</span>
 
