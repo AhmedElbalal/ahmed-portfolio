@@ -24,3 +24,16 @@
   .hero-btns { flex-direction: column; align-items: flex-start; }
   .hero-image { display: none; }
 }
+
+/* Cinematic hero: keep the original copy and CTAs usable above the scene */
+.hero { min-height: 100vh; height: auto; }
+.hero .container { position: relative; z-index: 5; pointer-events: none; }
+.hero-content { max-width: 540px; pointer-events: auto; }
+.hero-image { right: 2%; bottom: auto; top: 50%; transform: translateY(-50%); width: min(62%, 930px); z-index: 1; opacity: 1; pointer-events: none; }
+@media (max-width: 900px) {
+  .hero { flex-direction: column; padding-top: 125px; padding-bottom: 40px; }
+  .hero .container { width: 100%; }
+  .hero-content { max-width: 100%; }
+  .hero-image { display: block; position: relative; inset: auto; transform: none; width: 94%; margin: 32px auto 0; }
+  .hero-stats { flex-wrap: wrap; }
+}
