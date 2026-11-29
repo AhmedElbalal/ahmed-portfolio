@@ -16,7 +16,7 @@ export const Hero = () => (
         <h1 id="hero-heading">Frontend <span>Engineer</span></h1>
         <p className="hero-recruiter-subtitle">Building scalable, performant web applications with React, TypeScript &amp; Node.js.</p>
         <div className="hero-recruiter-stats" aria-label="Portfolio highlights">
-          <div><strong>6+</strong><span>Projects Built</span></div>
+          <div><strong>5</strong><span>Projects Showcased</span></div>
           <div><strong>2+</strong><span>Years Experience</span></div>
         </div>
         <div className="hero-recruiter-actions">
