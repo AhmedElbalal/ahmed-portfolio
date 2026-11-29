@@ -143,10 +143,8 @@ const TechInfoPanel: React.FC<{ tech: TechItem | null }> = ({ tech }) => {
             <span className="label">Technologies</span>
           </div>
           <div className="stat">
-            <span className="number">
-              {Math.round(TechData.reduce((acc, t) => acc + t.level, 0) / TechData.length)}%
-            </span>
-            <span className="label">Avg. Proficiency</span>
+            <span className="number">Interactive</span>
+            <span className="label">Technology Explorer</span>
           </div>
         </div>
       </motion.div>
@@ -162,15 +160,9 @@ const TechInfoPanel: React.FC<{ tech: TechItem | null }> = ({ tech }) => {
       <h3 style={{ color: tech.color }}>{tech.name}</h3>
       <div className="tech-meta">
         <span className="category">{tech.category}</span>
-        <span className="level">{tech.level}% Proficiency</span>
+        
       </div>
-      <div className="progress-bar">
-        <div
-          className="progress-fill"
-          style={{ width: `${tech.level}%`, backgroundColor: tech.color }}
-        />
-      </div>
-      <p>Expertise in building scalable applications with {tech.name}</p>
+      <p>Explore how {tech.name} fits into modern web application development.</p>
     </motion.div>
   )
 }
