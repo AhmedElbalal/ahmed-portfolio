@@ -82,3 +82,59 @@
   .hero::after { background: linear-gradient(0deg, rgba(3,6,20,.97) 0%, rgba(3,6,20,.82) 30%, rgba(3,6,20,.12) 68%); }
   .hero-content { max-width: 100%; }
 }
+
+/* Reference hero — the uploaded image is a flattened composition.
+   Animated skill chips are separate HTML overlays, and the background gets
+   gentle cinematic movement; independent body motion needs a transparent cutout. */
+.cinematic-reference-hero {
+  position: relative !important; isolation: isolate; display: block !important;
+  min-height: 100svh !important; height: 100svh !important;
+  padding: 0 !important; overflow: hidden; background: #050716 !important;
+}
+.cinematic-reference-hero::before, .cinematic-reference-hero::after { content: none !important; }
+.hero-visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+.reference-artwork {
+  position:absolute; inset:0; z-index:0;
+  background-image:url('/images/file_00000000084081f6acf29826e7e1f631.png');
+  background-position:center; background-repeat:no-repeat; background-size:cover;
+  animation:reference-breathe 13s ease-in-out infinite alternate;
+}
+.reference-glow {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse at 58% 52%, #6048f126 0%, transparent 49%);
+  animation:reference-pulse 5s ease-in-out infinite alternate;
+}
+.reference-skills {position:absolute; inset:0; z-index:3; pointer-events:none;}
+.reference-skill {
+  position:absolute; padding:8px 12px; border:1px solid #9895ff9e; border-radius:11px;
+  color:#f1f5ff; background:#111638e6; box-shadow:0 0 22px #6455ef7a;
+  font-size:clamp(11px,1.15vw,15px); font-weight:700; white-space:nowrap;
+  backdrop-filter:blur(9px);
+}
+.skill-react {left:10%;top:23%}.skill-typescript {left:29%;top:17%}
+.skill-javascript {left:16%;top:49%}.skill-next {left:23%;top:67%}
+.skill-tailwind {right:28%;top:23%}.skill-git {right:12%;top:17%}
+.skill-rest {right:13%;top:46%}.skill-html {right:7%;top:64%}
+.skill-css {right:21%;top:77%}
+.reference-cta {
+  position:absolute;z-index:5;bottom:13%;left:5%;padding:13px 21px;
+  color:white;text-decoration:none;font-weight:700;border-radius:30px;
+  border:1px solid #5bb7ff;background:#091a43d9;box-shadow:0 0 22px #267cfc70;
+}
+.reference-cta:hover {background:#18418b;}
+@keyframes reference-breathe {from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes reference-pulse {from{opacity:.3}to{opacity:1}}
+@media(max-width:900px){
+  .cinematic-reference-hero {height:100svh!important;min-height:100svh!important;padding:0!important;}
+  .reference-artwork {background-size:cover;background-position:center;}
+  .reference-skill {font-size:10px;padding:5px 7px;}
+  .skill-react {left:5%;top:30%}.skill-typescript {left:22%;top:22%}
+  .skill-javascript {left:5%;top:50%}.skill-next {left:8%;top:66%}
+  .skill-tailwind {right:16%;top:29%}.skill-git {right:3%;top:20%}
+  .skill-rest {right:3%;top:49%}.skill-html {right:4%;top:68%}
+  .skill-css {right:22%;top:77%}
+  .reference-cta {left:6%;bottom:8%;font-size:12px;padding:10px 15px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .reference-artwork,.reference-glow {animation:none!important;}
+}
