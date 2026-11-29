@@ -1,6 +1,7 @@
 'use client'
 import { useLanguage } from './LanguageProvider'
 import { frenchCopy } from '@/lib/frenchCopy'
+import { frenchProjects } from '@/lib/frenchProjects'
 
 import { PlayCircle, Code, ExternalLink, Github } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -96,22 +97,22 @@ const Projects: React.FC = () => {
               </div>
 
               <div className="project-body">
-                <p className="project-description">{tr(project.description ?? '')}</p>
+                <p className="project-description">{language==='fr' ? frenchProjects[project.id]?.description ?? project.description : project.description}</p>
 
                 <div className="project-case-study">
                   <div className="case-study-section">
                     <h4>🚀 {tr("Technical Challenge")}</h4>
-                    <p>{tr(project.challenge ?? '')}</p>
+                    <p>{language==='fr' ? frenchProjects[project.id]?.challenge ?? project.challenge : project.challenge}</p>
                   </div>
                   <div className="case-study-section">
                     <h4>💡 {tr("My Solution")}</h4>
-                    <p>{tr(project.solution ?? '')}</p>
+                    <p>{language==='fr' ? frenchProjects[project.id]?.solution ?? project.solution : project.solution}</p>
                   </div>
                   <div className="case-study-section">
                     <h4>📋 {tr("What I Built")}</h4>
                     <ul className="results-list">
                       {(project.results ?? []).map((result, idx) => (
-                        <li key={idx}>{tr(result)}</li>
+                        <li key={idx}>{language==='fr' ? frenchProjects[project.id]?.results[idx] ?? result : result}</li>
                       ))}
                     </ul>
                   </div>
