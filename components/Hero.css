@@ -68,3 +68,17 @@
 
 /* The reference artwork already contains its own composition: keep it stationary. */
 .hero-image .cinematic-person { transform: none !important; opacity: 1 !important; animation: none !important; }
+
+/* Final hero placement: reference artwork is the HERO background, never a section below. */
+.hero { position: relative !important; isolation: isolate; min-height: 100svh !important; height: auto !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; padding: 110px 0 70px !important; background: #06091d !important; overflow: hidden; }
+.hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background-image: url('/images/file_00000000084081f6acf29826e7e1f631.png'); background-repeat: no-repeat; background-size: cover; background-position: center center; opacity: 1; pointer-events: none; }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(3,6,20,.85) 0%, rgba(3,6,20,.35) 38%, transparent 76%); pointer-events: none; }
+.hero .container { position: relative; z-index: 2; width: 100%; }
+.hero-content { max-width: 440px; }
+.hero-image { display: none !important; }
+@media (max-width: 900px) {
+  .hero { min-height: 100svh !important; padding: 100px 0 45px !important; align-items: flex-end !important; }
+  .hero::before { background-size: cover; background-position: 56% center; }
+  .hero::after { background: linear-gradient(0deg, rgba(3,6,20,.97) 0%, rgba(3,6,20,.82) 30%, rgba(3,6,20,.12) 68%); }
+  .hero-content { max-width: 100%; }
+}
