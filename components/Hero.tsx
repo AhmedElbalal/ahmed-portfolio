@@ -8,7 +8,7 @@ export const Hero: React.FC = () => (
     <h1 className="hero-visually-hidden">Ahmed Elbalal — Frontend Developer</h1>
     <img
       className="static-reference-image"
-      src="/images/ahmed-hero-original.png"
+      src="/images/file_00000000759481f6961083a940c502d8.png"
       alt="Ahmed Elbalal in a luminous purple technology vortex with skill logos"
       fetchPriority="high"
     />
