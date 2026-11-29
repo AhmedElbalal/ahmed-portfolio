@@ -1,14 +1,12 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
-import { useState } from 'react'
 import './CinematicFall.css'
 
 const skills = ['React', 'TypeScript', 'JavaScript', 'Next.js', 'Tailwind CSS', 'Git & GitHub', 'REST APIs', 'HTML5', 'CSS3']
 
 export function CinematicFall() {
   const reduceMotion = useReducedMotion()
-  const [imageLoaded, setImageLoaded] = useState(false)
 
   return (
     <div className="cinematic-scene" aria-label="Animated technology universe featuring frontend development skills">
@@ -25,11 +23,8 @@ export function CinematicFall() {
         <img
           src="/images/file_00000000084081f6acf29826e7e1f631.png"
           alt=""
-          onLoad={() => setImageLoaded(true)}
-          onError={() => setImageLoaded(false)}
-          className={imageLoaded ? 'cinematic-portrait' : 'cinematic-portrait cinematic-portrait-hidden'}
+          className="cinematic-portrait"
         />
-        {!imageLoaded && <span className="cinematic-placeholder">✦</span>}
       </motion.div>
       {skills.map((skill, index) => (
         <motion.span
