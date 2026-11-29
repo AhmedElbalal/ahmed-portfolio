@@ -1,361 +1,57 @@
-.hero { height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(7,7,16,0.9) 0%, rgba(12,12,20,0.8) 100%); }
-.hero-content { max-width: 700px; z-index: 1; position: relative; }
-.hero h1 { font-size: 3.5rem; margin-bottom: 25px; line-height: 1.3; font-weight: 700; text-transform: uppercase; }
-.hero h1 span:first-child { background: linear-gradient(90deg, var(--light), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.type-animation { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; border-right: 3px solid var(--primary); animation: blink-caret 1s infinite; }
-@keyframes blink-caret { from, to { border-color: transparent; } 50% { border-color: var(--primary); } }
-.hero-subtitle { font-size: 1.3rem; color: var(--gray); margin-bottom: 40px; max-width: 600px; line-height: 1.6; }
-.hero-stats { display: flex; gap: 40px; margin-bottom: 50px; }
-.stat { text-align: center; }
-.stat-number { display: block; font-size: 2.5rem; font-weight: 700; color: var(--primary); text-shadow: var(--neon-glow); }
-.stat-label { font-size: 0.9rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
-.hero-btns { display: flex; gap: 20px; flex-wrap: wrap; }
-.hero-image { position: absolute; right: 5%; bottom: 10%; width: 40%; z-index: 0; opacity: 0.8; }
-.floating-elements { position: relative; width: 100%; height: 400px; }
-.floating-element { position: absolute; width: 80px; height: 80px; background: rgba(0,163,255,0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary); animation: floatElement 6s ease-in-out infinite; border: 2px solid rgba(0,163,255,0.3); backdrop-filter: blur(10px); }
-.floating-element.react    { top: 10%; left: 20%; animation-delay: 0s; }
-.floating-element.typescript { top: 60%; left: 10%; animation-delay: -2s; }
-.floating-element.node     { top: 30%; right: 20%; animation-delay: -4s; }
-.floating-element.aws      { bottom: 20%; right: 10%; animation-delay: -6s; }
-@keyframes floatElement { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(10deg); } }
-@media (max-width: 768px) {
-  .hero h1 { font-size: 2.5rem; }
-  .hero-stats { gap: 20px; }
-  .hero-btns { flex-direction: column; align-items: flex-start; }
-  .hero-image { display: none; }
+/* Cinematic artwork with accessible, interactive recruiting information.
+   The supplied artwork remains unchanged; all CTAs are real HTML links. */
+.hero.hero-recruiter {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(850px, 100svh);
+  padding: 110px 0 70px;
+  overflow: hidden;
+  background: #050714;
 }
-
-/* Cinematic hero: keep the original copy and CTAs usable above the scene */
-.hero { min-height: 100vh; height: auto; }
-.hero .container { position: relative; z-index: 5; pointer-events: none; }
-.hero-content { max-width: 540px; pointer-events: auto; }
-.hero-image { right: 2%; bottom: auto; top: 50%; transform: translateY(-50%); width: min(62%, 930px); z-index: 1; opacity: 1; pointer-events: none; }
+.hero-recruiter-art { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
+.hero-recruiter-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.hero-recruiter-shade {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,5,19,.95) 0%, rgba(3,5,19,.86) 25%, rgba(3,5,19,.28) 53%, rgba(3,5,19,.04) 100%);
+}
+.hero-recruiter-container { width: 100%; position: relative; z-index: 1; }
+.hero-recruiter-copy { max-width: 470px; padding: 24px 0; }
+.hero-recruiter-eyebrow { color: #c3d7ff; font-size: 1.05rem; margin-bottom: 10px; }
+.hero-recruiter h1 { font-size: clamp(2.5rem, 4.7vw, 4.5rem); line-height: 1.07; font-weight: 800; letter-spacing: -.035em; text-transform: none; margin: 0 0 20px; }
+.hero-recruiter h1 span { color: #36b7ff; }
+.hero-recruiter-subtitle { color: #d6dded; font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.65; margin: 0 0 24px; }
+.hero-recruiter-stats { display: flex; gap: 30px; margin-bottom: 27px; }
+.hero-recruiter-stats div { display: flex; flex-direction: column; gap: 1px; }
+.hero-recruiter-stats strong { color: #29b9ff; font-size: 2.2rem; line-height: 1.15; }
+.hero-recruiter-stats span { color: #cbd6e8; font-size: .76rem; text-transform: uppercase; letter-spacing: .07em; }
+.hero-recruiter-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-recruiter-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 11px 18px; border-radius: 999px; font-size: .85rem; font-weight: 750; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.hero-recruiter-actions a:hover { transform: translateY(-2px); }
+.hero-recruiter-primary { color: #04101f; background: #2ac2ff; box-shadow: 0 0 23px #149dff55; }
+.hero-recruiter-secondary { color: white; border: 1px solid #7cbfff; background: #07162bd9; }
+.hero-recruiter-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px; }
+.hero-recruiter-links a { color: #dbe7ff; font-size: .9rem; text-underline-offset: 4px; }
+.hero-recruiter a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 @media (max-width: 900px) {
-  .hero { flex-direction: column; padding-top: 125px; padding-bottom: 40px; }
-  .hero .container { width: 100%; }
-  .hero-content { max-width: 100%; }
-  .hero-image { display: block; position: relative; inset: auto; transform: none; width: 94%; margin: 32px auto 0; }
-  .hero-stats { flex-wrap: wrap; }
+  .hero.hero-recruiter { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 0; padding: 0 0 40px; }
+  .hero-recruiter-art { position: relative; inset: auto; width: 100%; aspect-ratio: 2 / 1; z-index: 0; }
+  .hero-recruiter-art img { width: 100%; height: 100%; object-fit: contain; }
+  .hero-recruiter-shade { display: none; }
+  .hero-recruiter-container { width: 100%; padding-top: 22px; }
+  .hero-recruiter-copy { max-width: 620px; padding: 0; }
+  .hero-recruiter h1 { font-size: clamp(2.3rem, 8vw, 3.4rem); margin-bottom: 14px; }
+  .hero-recruiter-subtitle { margin-bottom: 19px; }
+  .hero-recruiter-stats { margin-bottom: 22px; }
 }
-
-
-/* Reference-led hero: the uploaded artwork is a complete landscape composition,
-   not a transparent cutout. Display it as a full-width artwork instead of
-   trying to squeeze it into the old small portrait frame. */
-.hero { min-height: min(100svh, 950px); display: flex; align-items: flex-end; padding: 0 0 clamp(36px, 8vh, 110px); background: #050510; }
-.hero .container { z-index: 8; width: 100%; }
-.hero-content { max-width: 420px; padding: 20px 0; border-radius: 16px; }
-.hero h1 { font-size: clamp(2rem, 3vw, 3.3rem); }
-.hero-subtitle { font-size: clamp(.9rem, 1.2vw, 1.05rem); margin-bottom: 20px; }
-.hero-stats { gap: 20px; margin-bottom: 24px; }
-.hero-btns { gap: 10px; }
-.hero-image { position: absolute; inset: 0; top: 0; right: 0; bottom: 0; transform: none; width: 100%; height: 100%; z-index: 1; opacity: 1; margin: 0; }
-.hero-image .cinematic-scene { width: 100%; height: 100%; border-radius: 0; box-shadow: none; background: #07071c; }
-.hero-image .cinematic-person { inset: 0; filter: none; }
-.hero-image .cinematic-portrait { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.hero-image .cinematic-vortex, .hero-image .cinematic-light, .hero-image .cinematic-orbits, .hero-image .cinematic-skill { display: none; }
-.hero::after { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, #040718c9 0%, #0407183d 40%, transparent 70%); }
-@media(max-width: 900px) {
-  .hero { min-height: 100svh; padding: 80px 0 28px; justify-content: flex-end; }
-  .hero .container { width: 92%; margin: 0 auto; }
-  .hero-content { max-width: 100%; }
-  .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
-  .hero-image .cinematic-portrait { object-fit: contain; object-position: center 28%; }
-  .hero::after { background: linear-gradient(0deg, #040718fa 0%, #040718b3 28%, transparent 68%); }
-  .hero-stats { gap: 16px; }
-  .hero-btns { gap: 8px; }
+@media (max-width: 480px) {
+  .hero-recruiter-art { margin-top: 0; aspect-ratio: 2 / 1; }
+  .hero-recruiter-container { padding-left: 18px; padding-right: 18px; }
+  .hero-recruiter-stats { gap: 24px; }
+  .hero-recruiter-stats strong { font-size: 1.9rem; }
+  .hero-recruiter-actions a { flex: 1 1 100%; }
 }
-
-/* The reference artwork already contains its own composition: keep it stationary. */
-.hero-image .cinematic-person { transform: none !important; opacity: 1 !important; animation: none !important; }
-
-/* Final hero placement: reference artwork is the HERO background, never a section below. */
-.hero { position: relative !important; isolation: isolate; min-height: 100svh !important; height: auto !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; padding: 110px 0 70px !important; background: #06091d !important; overflow: hidden; }
-.hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background-image: url('/images/file_00000000084081f6acf29826e7e1f631.png'); background-repeat: no-repeat; background-size: cover; background-position: center center; opacity: 1; pointer-events: none; }
-.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(3,6,20,.85) 0%, rgba(3,6,20,.35) 38%, transparent 76%); pointer-events: none; }
-.hero .container { position: relative; z-index: 2; width: 100%; }
-.hero-content { max-width: 440px; }
-.hero-image { display: none !important; }
-@media (max-width: 900px) {
-  .hero { min-height: 100svh !important; padding: 100px 0 45px !important; align-items: flex-end !important; }
-  .hero::before { background-size: cover; background-position: 56% center; }
-  .hero::after { background: linear-gradient(0deg, rgba(3,6,20,.97) 0%, rgba(3,6,20,.82) 30%, rgba(3,6,20,.12) 68%); }
-  .hero-content { max-width: 100%; }
-}
-
-/* Reference hero — the uploaded image is a flattened composition.
-   Animated skill chips are separate HTML overlays, and the background gets
-   gentle cinematic movement; independent body motion needs a transparent cutout. */
-.cinematic-reference-hero {
-  position: relative !important; isolation: isolate; display: block !important;
-  min-height: 100svh !important; height: 100svh !important;
-  padding: 0 !important; overflow: hidden; background: #050716 !important;
-}
-.cinematic-reference-hero::before, .cinematic-reference-hero::after { content: none !important; }
-.hero-visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
-.reference-artwork {
-  position:absolute; inset:0; z-index:0;
-  background-image:url('/images/file_00000000084081f6acf29826e7e1f631.png');
-  background-position:center; background-repeat:no-repeat; background-size:cover;
-  animation:reference-breathe 13s ease-in-out infinite alternate;
-}
-.reference-glow {
-  position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:radial-gradient(ellipse at 58% 52%, #6048f126 0%, transparent 49%);
-  animation:reference-pulse 5s ease-in-out infinite alternate;
-}
-.reference-skills {position:absolute; inset:0; z-index:3; pointer-events:none;}
-.reference-skill {
-  position:absolute; padding:8px 12px; border:1px solid #9895ff9e; border-radius:11px;
-  color:#f1f5ff; background:#111638e6; box-shadow:0 0 22px #6455ef7a;
-  font-size:clamp(11px,1.15vw,15px); font-weight:700; white-space:nowrap;
-  backdrop-filter:blur(9px);
-}
-.skill-react {left:10%;top:23%}.skill-typescript {left:29%;top:17%}
-.skill-javascript {left:16%;top:49%}.skill-next {left:23%;top:67%}
-.skill-tailwind {right:28%;top:23%}.skill-git {right:12%;top:17%}
-.skill-rest {right:13%;top:46%}.skill-html {right:7%;top:64%}
-.skill-css {right:21%;top:77%}
-.reference-cta {
-  position:absolute;z-index:5;bottom:13%;left:5%;padding:13px 21px;
-  color:white;text-decoration:none;font-weight:700;border-radius:30px;
-  border:1px solid #5bb7ff;background:#091a43d9;box-shadow:0 0 22px #267cfc70;
-}
-.reference-cta:hover {background:#18418b;}
-@keyframes reference-breathe {from{transform:scale(1)}to{transform:scale(1.045)}}
-@keyframes reference-pulse {from{opacity:.3}to{opacity:1}}
-@media(max-width:900px){
-  .cinematic-reference-hero {height:100svh!important;min-height:100svh!important;padding:0!important;}
-  .reference-artwork {background-size:cover;background-position:center;}
-  .reference-skill {font-size:10px;padding:5px 7px;}
-  .skill-react {left:5%;top:30%}.skill-typescript {left:22%;top:22%}
-  .skill-javascript {left:5%;top:50%}.skill-next {left:8%;top:66%}
-  .skill-tailwind {right:16%;top:29%}.skill-git {right:3%;top:20%}
-  .skill-rest {right:3%;top:49%}.skill-html {right:4%;top:68%}
-  .skill-css {right:22%;top:77%}
-  .reference-cta {left:6%;bottom:8%;font-size:12px;padding:10px 15px;}
-}
-@media(prefers-reduced-motion:reduce){
- .reference-artwork,.reference-glow {animation:none!important;}
-}
-
-/* Mobile composition: fit the entire person rather than cropping a landscape
-   image with cover. Place animated logo cards around the centered subject. */
-.cinematic-reference-hero {background:radial-gradient(ellipse at 55% 49%,#17134b 0%,#080a25 55%,#03050f 100%)!important;}
-.reference-vortex {
- position:absolute;z-index:0;top:17%;left:50%;width:min(82vw,800px);aspect-ratio:1;
- transform:translateX(-50%);border-radius:50%;pointer-events:none;
- background:repeating-radial-gradient(ellipse at center,transparent 0 29px,#5440c341 30px 32px,transparent 33px 54px),
- radial-gradient(circle,#4835cb8c 0%,#18105069 39%,transparent 70%);
- box-shadow:0 0 100px #4734bf3a;animation:vortex-turn 45s linear infinite;
-}
-@keyframes vortex-turn {from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
-.reference-artwork {background-size:contain!important;background-position:center center!important;z-index:1;animation:reference-breathe 9s ease-in-out infinite alternate;}
-.reference-glow {z-index:2;}
-.reference-skills {z-index:4;}
-.reference-skill {
- display:inline-flex!important;align-items:center;gap:9px;
- padding:10px 15px!important;font-size:clamp(12px,1.2vw,16px)!important;
- border:1px solid #8278f4aa!important;background:#0a1039e6!important;
- box-shadow:0 0 24px #6d4cdd80!important;
-}
-.reference-skill img {display:block;width:25px;height:25px;object-fit:contain;filter:drop-shadow(0 0 5px #a4b5ff77);}
-.reference-cta {z-index:6;}
-@media(max-width:900px) {
- .cinematic-reference-hero {height:100svh!important;min-height:100svh!important;}
- .reference-vortex {width:115vw;top:29%;left:50%;}
- .reference-artwork {background-size:contain!important;background-position:center 45%!important;animation:reference-breathe 12s ease-in-out infinite alternate;}
- .reference-skill {padding:7px 9px!important;font-size:11px!important;gap:6px;}
- .reference-skill img {width:19px;height:19px;}
- .skill-react {left:3%;top:26%}.skill-typescript {left:25%;top:19%}
- .skill-javascript {left:2%;top:43%}.skill-next {left:5%;top:59%}
- .skill-tailwind {right:4%;top:27%}.skill-git {right:3%;top:18%}
- .skill-rest {right:3%;top:45%}.skill-html {right:4%;top:60%}
- .skill-css {right:20%;top:72%}
- .reference-cta {bottom:7%;}
-}
-@media(prefers-reduced-motion:reduce){.reference-vortex{animation:none!important;}}
-
-/* Mobile layout correction: shrink the person so the full falling pose fits.
-   Previous background-size:contain was constrained by the tall viewport and
-   rendered the portrait at near-natural width, cropping the head/feet. */
-@media (max-width: 900px) {
- .cinematic-reference-hero {
-   height: 100svh !important; min-height: 100svh !important;
-   max-height: 900px; overflow: hidden !important;
- }
- .reference-artwork {
-   inset: 0 !important;
-   background-size: auto 53% !important;
-   background-position: center 46% !important;
-   background-repeat: no-repeat !important;
-   animation: mobile-float 9s ease-in-out infinite alternate !important;
- }
- .reference-vortex {
-   width: 78vw !important; top: 33% !important;
-   opacity: .85;
- }
- .reference-skill {
-   padding: 5px 7px !important; font-size: 10px !important;
-   gap: 5px !important; border-radius: 9px !important;
-   max-width: 35vw;
- }
- .reference-skill img { width: 18px !important; height: 18px !important; }
- .skill-react {left:3% !important;top:30% !important}
- .skill-typescript {left:7% !important;top:20% !important}
- .skill-javascript {left:2% !important;top:53% !important}
- .skill-next {left:8% !important;top:68% !important}
- .skill-tailwind {right:3% !important;top:27% !important}
- .skill-git {right:3% !important;top:18% !important}
- .skill-rest {right:3% !important;top:48% !important}
- .skill-html {right:3% !important;top:63% !important}
- .skill-css {right:20% !important;top:73% !important}
- .reference-cta {left:50% !important;transform:translateX(-50%);bottom:5% !important;white-space:nowrap;}
-}
-@keyframes mobile-float {
- from { transform:translateY(6px) scale(1); }
- to { transform:translateY(-10px) scale(1.025); }
-}
-@media (max-width: 390px) {
- .reference-artwork {background-size:auto 46% !important;}
- .reference-skill {font-size:9px!important;padding:4px 5px!important;}
- .reference-skill img {width:15px!important;height:15px!important;}
-}
-@media(prefers-reduced-motion:reduce){.reference-artwork{animation:none!important;}}
-
-/* Vortex layer appears through the near-black portions of the original PNG.
-   This keeps the original person photograph without pretending it is a cutout. */
-.cinematic-reference-hero {background:#030519!important;}
-.reference-vortex {
- z-index:0!important; top:50%!important; left:50%!important;
- width:min(96vw,1100px)!important; height:auto!important;aspect-ratio:1;
- background: url('/images/cinematic-vortex.svg') center/contain no-repeat!important;
- border-radius:50%;box-shadow:none!important;opacity:1!important;
- animation:vortex-turn 55s linear infinite!important;
-}
-.reference-artwork {
- z-index:1!important;
- mix-blend-mode:lighten;
- background-size:contain!important;
- background-position:center center!important;
-}
-.reference-glow {z-index:2!important;mix-blend-mode:screen;}
-@media(max-width:900px){
- .reference-vortex {
-   width:118vw!important;top:50%!important;left:50%!important;
-   transform:translate(-50%,-50%);
-   animation:mobile-vortex-turn 55s linear infinite!important;
- }
- .reference-artwork {
-   background-size:auto 53%!important;
-   background-position:center 46%!important;
-   mix-blend-mode:lighten;
- }
-}
-@keyframes mobile-vortex-turn{
- from{transform:translate(-50%,-50%) rotate(0deg)}
- to{transform:translate(-50%,-50%) rotate(360deg)}
-}
-@media(prefers-reduced-motion:reduce){.reference-vortex{animation:none!important;}}
-
-/* High-visibility luminous tunnel: overlay the original dark portrait rather
-   than hiding the galaxy behind an opaque image. */
-.reference-vortex {
- z-index:3!important;
- background-image:url('/images/luminous-vortex.svg')!important;
- background-size:contain!important;
- mix-blend-mode:screen!important;
- opacity:.92!important;
- pointer-events:none!important;
-}
-.reference-glow {z-index:2!important;pointer-events:none!important;}
-.reference-skills {z-index:5!important;}
-.reference-cta {z-index:6!important;}
-@media(max-width:900px){
- .reference-vortex {
-  width:125vw!important;top:46%!important;left:50%!important;
-  opacity:.82!important;
- }
- .reference-artwork {z-index:1!important;}
-}
-
-
-/* Keep the luminous vortex BEHIND the artwork, never over Ahmed's face. */
-.cinematic-reference-hero .reference-vortex { z-index:0!important; mix-blend-mode:normal!important; opacity:.95!important; }
-.cinematic-reference-hero .reference-artwork { z-index:1!important; }
-.cinematic-reference-hero .reference-glow { z-index:2!important; opacity:.25; pointer-events:none; }
-.cinematic-reference-hero .reference-skills { z-index:4!important; }
-.cinematic-reference-hero .reference-cta { z-index:5!important; }
-
-/* 2026-11-29: Use the supplied reference artwork as a STATIC backdrop.
-   Disable the synthetic vortex and all full-background motion. Skill cards
-   remain independently animated by Framer Motion. A separate transparent
-   portrait asset is still needed for genuine independent body motion. */
-.cinematic-reference-hero .reference-vortex { display:none !important; animation:none !important; }
-.cinematic-reference-hero .reference-artwork { animation:none !important; transform:none !important; mix-blend-mode:normal !important; }
-.cinematic-reference-hero .reference-glow { display:none !important; animation:none !important; }
-@media (max-width:900px) {
- .cinematic-reference-hero .reference-artwork { animation:none !important; transform:none !important; }
-}
-
-/* Uploaded 17:06 vortex reference: fixed photographic tunnel background.
-   The uploaded phone screenshot has black bars above/below the central
-   691x392 artwork; scale its full height by ~3.92 to frame the artwork. */
-.cinematic-reference-hero {
-  background: #030519 !important;
-}
-.cinematic-reference-hero .reference-artwork {
-  z-index: 0 !important;
-  inset: 0 !important;
-  background-image: url('/images/Screenshot_2026-11-29-17-06-18-618_com.openai.chatgpt.jpg') !important;
-  background-size: 100% 392% !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  animation: none !important;
-  transform: none !important;
-  mix-blend-mode: normal !important;
-}
-.cinematic-reference-hero .reference-vortex,
-.cinematic-reference-hero .reference-glow { display: none !important; }
-.cinematic-reference-hero .reference-skills { z-index: 4 !important; }
-.cinematic-reference-hero .reference-cta { z-index: 5 !important; }
-@media (max-width: 900px) {
-  .cinematic-reference-hero .reference-artwork {
-    background-size: 100% 392% !important;
-    background-position: center center !important;
-  }
-}
-
-
-/* Static reference artwork: preserve every pixel and disable all movement. */
-.hero.static-reference-hero {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  min-height: 100svh !important;
-  height: auto !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  background: #03030a !important;
-}
-.hero.static-reference-hero::before,
-.hero.static-reference-hero::after { content: none !important; }
-.static-reference-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 100svh;
-  object-fit: contain;
-  object-position: center;
-  animation: none !important;
-  transform: none !important;
-  filter: none !important;
-  opacity: 1 !important;
-}
-@media (max-width: 900px) {
-  .hero.static-reference-hero { min-height: 100svh !important; padding: 0 !important; }
-  .static-reference-image { width: 100%; height: auto; max-height: 100svh; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-recruiter-actions a { transition: none; }
 }
