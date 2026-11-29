@@ -23,3 +23,39 @@
   .nav-links.active { right: 0; }
   .hamburger { display: block; }
 }
+
+/* Mobile navigation: usable menu, stable header height, no off-screen overflow. */
+@media (max-width: 768px) {
+  .header, .header.scrolled { padding: 0; }
+  .header .container { width: 100%; padding-left: 20px; padding-right: 20px; }
+  .nav { min-height: 72px; padding: 12px 0; }
+  .logo { font-size: clamp(1.15rem, 5vw, 1.5rem); white-space: nowrap; }
+  .hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+  }
+  .hamburger:focus-visible, .nav-links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  .nav-links {
+    position: fixed;
+    top: 72px;
+    right: 0;
+    left: auto;
+    width: min(320px, 100vw);
+    height: calc(100dvh - 72px);
+    padding: 24px;
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform .25s ease;
+    background: #070b1df5;
+    box-shadow: -16px 15px 40px #0008;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .nav-links.active { right: 0; transform: translateX(0); visibility: visible; pointer-events: auto; }
+  .nav-links a { display: block; padding: 12px 4px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-links { transition: none; } }
