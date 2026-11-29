@@ -143,7 +143,7 @@ const Contact: React.FC = () => {
 
             {(error || success) && (
               <div className={`form-status ${success ? 'success' : 'error'}`}>
-                {success ? '{tr("Message sent successfully!")}' : error}
+                {success ? tr('Message sent successfully!') : error}
               </div>
             )}
 
@@ -159,7 +159,7 @@ const Contact: React.FC = () => {
                   {tr("Sending...")}
                 </>
               ) : (
-                '{tr("Send Message")}'
+                tr('Send Message')
               )}
             </Button>
           </form>
