@@ -222,3 +222,38 @@
  .reference-skill img {width:15px!important;height:15px!important;}
 }
 @media(prefers-reduced-motion:reduce){.reference-artwork{animation:none!important;}}
+
+/* Vortex layer appears through the near-black portions of the original PNG.
+   This keeps the original person photograph without pretending it is a cutout. */
+.cinematic-reference-hero {background:#030519!important;}
+.reference-vortex {
+ z-index:0!important; top:50%!important; left:50%!important;
+ width:min(96vw,1100px)!important; height:auto!important;aspect-ratio:1;
+ background: url('/images/cinematic-vortex.svg') center/contain no-repeat!important;
+ border-radius:50%;box-shadow:none!important;opacity:1!important;
+ animation:vortex-turn 55s linear infinite!important;
+}
+.reference-artwork {
+ z-index:1!important;
+ mix-blend-mode:lighten;
+ background-size:contain!important;
+ background-position:center center!important;
+}
+.reference-glow {z-index:2!important;mix-blend-mode:screen;}
+@media(max-width:900px){
+ .reference-vortex {
+   width:118vw!important;top:50%!important;left:50%!important;
+   transform:translate(-50%,-50%);
+   animation:mobile-vortex-turn 55s linear infinite!important;
+ }
+ .reference-artwork {
+   background-size:auto 53%!important;
+   background-position:center 46%!important;
+   mix-blend-mode:lighten;
+ }
+}
+@keyframes mobile-vortex-turn{
+ from{transform:translate(-50%,-50%) rotate(0deg)}
+ to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){.reference-vortex{animation:none!important;}}
