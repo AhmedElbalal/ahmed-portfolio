@@ -161,10 +161,10 @@ const About: React.FC = () => {
                   ],
                 },
                 {
-                  label: 'Currently Learning',
+                  label: 'Backend & Continuing Development',
                   cls: 'learning',
                   icons: [
-                    { cls: 'fab fa-node-js', name: 'Node.js' },
+                    { cls: 'fab fa-node-js', name: 'Node.js / Express' },
                     { cls: 'fas fa-vial', name: 'Testing' },
                     { cls: 'fab fa-aws', name: 'AWS' },
                     { cls: 'fas fa-database', name: 'PostgreSQL' },
