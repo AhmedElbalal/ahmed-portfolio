@@ -1,4 +1,6 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { useState } from 'react'
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react'
@@ -7,6 +9,9 @@ import { Button } from './ui/Button'
 import './Contact.css'
 
 const Contact: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -36,23 +41,23 @@ const Contact: React.FC = () => {
   return (
     <section id="contact" className="contact">
       <div className="container">
-        <h2 className="section-title">Get In Touch</h2>
+        <h2 className="section-title">{tr("Get In Touch")}</h2>
         <div className="contact-content">
           <div className="contact-info">
             {[
-              { icon: Phone, label: 'Phone', value: '+1 (438) 796-●●●●' },
-              { icon: Mail, label: 'Email', value: 'ahmedelbalal@ahmedelbalal.dev' },
+              { icon: Phone, label: tr("Phone"), value: '+1 (438) 796-●●●●' },
+              { icon: Mail, label: tr("Email"), value: 'ahmedelbalal@ahmedelbalal.dev' },
               {
                 icon: MapPin,
-                label: 'Location',
-                value: 'Montreal, Canada',
-                sub: 'Open to remote opportunities',
+                label: tr("Location"),
+                value: tr("Montreal, Canada"),
+                sub: tr("Open to remote opportunities"),
               },
               {
                 icon: Clock,
-                label: 'Response Time',
-                value: 'Within 24 hours',
-                sub: 'Usually faster',
+                label: tr("Response Time"),
+                value: tr("Within 24 hours"),
+                sub: tr("Usually faster"),
               },
             ].map(({ icon: Icon, label, value, sub }) => (
               <div key={label} className="contact-item">
@@ -69,7 +74,7 @@ const Contact: React.FC = () => {
           </div>
 
           <form className="contact-form" onSubmit={handleSubmit}>            <div className="form-group">
-            <label htmlFor="name">Name *</label>
+            <label htmlFor="name">{tr("Name *")}</label>
             <input
               type="text"
               id="name"
@@ -81,7 +86,7 @@ const Contact: React.FC = () => {
             />
           </div>
             <div className="form-group">
-              <label htmlFor="email">Email *</label>
+              <label htmlFor="email">{tr("Email *")}</label>
               <input
                 type="email"
                 id="email"
@@ -94,7 +99,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="company">Company</label>
+              <label htmlFor="company">{tr("Company")}</label>
               <input
                 type="text"
                 id="company"
@@ -106,7 +111,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="subject">Subject *</label>
+              <label htmlFor="subject">{tr("Subject *")}</label>
               <select
                 id="subject"
                 name="subject"
@@ -115,16 +120,16 @@ const Contact: React.FC = () => {
                 required
                 disabled={isLoading}
               >
-                <option value="">Select a subject</option>
-                <option value="hire">Project Collaboration</option>
-                <option value="consulting">Consulting Inquiry</option>
-                <option value="interview">Interview Request</option>
-                <option value="other">Other</option>
+                <option value="">{tr("Select a subject")}</option>
+                <option value="hire">{tr("Project Collaboration")}</option>
+                <option value="consulting">{tr("Consulting Inquiry")}</option>
+                <option value="interview">{tr("Interview Request")}</option>
+                <option value="other">{tr("Other")}</option>
               </select>
             </div>
 
             <div className="form-group">
-              <label htmlFor="message">Message *</label>
+              <label htmlFor="message">{tr("Message *")}</label>
               <textarea
                 id="message"
                 name="message"
@@ -138,7 +143,7 @@ const Contact: React.FC = () => {
 
             {(error || success) && (
               <div className={`form-status ${success ? 'success' : 'error'}`}>
-                {success ? 'Message sent successfully!' : error}
+                {success ? tr('Message sent successfully!') : error}
               </div>
             )}
 
@@ -151,10 +156,10 @@ const Contact: React.FC = () => {
               {isLoading ? (
                 <>
                   <i className="fas fa-spinner fa-spin"></i>
-                  Sending...
+                  {tr("Sending...")}
                 </>
               ) : (
-                'Send Message'
+                tr('Send Message')
               )}
             </Button>
           </form>

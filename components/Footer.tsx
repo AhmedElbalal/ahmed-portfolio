@@ -1,9 +1,14 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { Github, Linkedin, Twitter } from 'lucide-react'
 import './Footer.css'
 
 export const Footer: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
   const currentYear = new Date().getFullYear()
 
   return (
@@ -13,24 +18,23 @@ export const Footer: React.FC = () => {
           <div className="footer-about">
             <h2>Ahmed Elbalal</h2>
             <p>
-              Frontend developer focused on building scalable, performant web applications with
-              React, TypeScript, and modern UI systems.
+              {tr('Frontend developer focused on building scalable, performant web applications with React, TypeScript, and modern UI systems.')}
             </p>
           </div>
 
           <div className="footer-links">
-            <h3>Quick Links</h3>
+            <h3>{tr('Quick Links')}</h3>
             <ul>
               {['Home', 'About', 'Experience', 'Projects', 'Skills', 'Contact'].map((item) => (
                 <li key={item}>
-                  <a href={`#${item.toLowerCase()}`}>{item}</a>
+                  <a href={`#${item.toLowerCase()}`}>{language === 'fr' ? ['Accueil','À propos','Expérience','Projets','Compétences','Contact'][['Home','About','Experience','Projects','Skills','Contact'].indexOf(item)] : item}</a>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="footer-social">
-            <h3>Connect</h3>
+            <h3>{tr('Connect')}</h3>
             <div className="social-icons">
               <a
                 href="https://github.com/AhmedElbalal"
@@ -77,7 +81,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="copyright">
-          <p>&copy; {currentYear} Ahmed Elbalal. All Rights Reserved.</p>
+          <p>&copy; {currentYear} Ahmed Elbalal. {tr('All Rights Reserved.')}</p>
         </div>
       </div>
     </footer>

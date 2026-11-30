@@ -1,4 +1,6 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { Coffee, Rocket, Code, Users, Target } from 'lucide-react'
 import Image from 'next/image'
@@ -7,6 +9,9 @@ import { Button } from './ui/Button'
 import './About.css'
 
 const About: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
   return (
     <section id="about" className="about">
       <div className="container">
@@ -17,7 +22,7 @@ const About: React.FC = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          About Me
+          {tr("About Me")}
         </motion.h2>
 
         <div className="about-content">
@@ -47,7 +52,7 @@ const About: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              Frontend Developer Focused on Clean, Scalable UI
+              {tr("Frontend Developer Focused on Clean, Scalable UI")}
             </motion.h3>
 
             <motion.p
@@ -56,9 +61,7 @@ const About: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              I build responsive, modern web interfaces with React, TypeScript, and component-based
-              architecture. My focus is on creating user-friendly experiences that are performant,
-              maintainable, and ready to grow with real products.
+              {tr('I build responsive, modern web interfaces with React, TypeScript, and component-based architecture. My focus is on creating user-friendly experiences that are performant, maintainable, and ready to grow with real products.')}
             </motion.p>
 
             <motion.p
@@ -67,9 +70,7 @@ const About: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              I enjoy translating ideas into polished interfaces, improving usability, and writing
-              code that other developers can understand and extend. I am continuously strengthening
-              my skills in modern frontend development, testing, and full product thinking.
+              {tr('I enjoy translating ideas into polished interfaces, improving usability, and writing code that other developers can understand and extend. I am continuously strengthening my skills in modern frontend development, testing, and full product thinking.')}
             </motion.p>
 
             <motion.div
@@ -82,23 +83,23 @@ const About: React.FC = () => {
               {[
                 {
                   icon: Rocket,
-                  title: 'Fast Learner & Adaptable',
-                  text: 'Comfortable learning new tools quickly and applying them to real projects with a practical mindset.',
+                  title: tr("Fast Learner & Adaptable"),
+                  text: tr("Comfortable learning new tools quickly and applying them to real projects with a practical mindset."),
                 },
                 {
                   icon: Code,
-                  title: 'Clean, Maintainable Code',
-                  text: 'I value readable structure, reusable components, and code that stays easy to maintain as a project grows.',
+                  title: tr("Clean, Maintainable Code"),
+                  text: tr("I value readable structure, reusable components, and code that stays easy to maintain as a project grows."),
                 },
                 {
                   icon: Users,
-                  title: 'Collaborative Mindset',
-                  text: 'Comfortable working with designers, developers, and stakeholders to turn requirements into usable interfaces.',
+                  title: tr("Collaborative Mindset"),
+                  text: tr("Comfortable working with designers, developers, and stakeholders to turn requirements into usable interfaces."),
                 },
                 {
                   icon: Target,
-                  title: 'Problem Solving',
-                  text: 'I enjoy breaking down complex UI challenges and turning them into simple, effective solutions.',
+                  title: tr("Problem Solving"),
+                  text: tr("I enjoy breaking down complex UI challenges and turning them into simple, effective solutions."),
                 },
               ].map(({ icon: Icon, title, text }) => (
                 <motion.div key={title} className="highlight" whileHover={{ x: 10 }}>
@@ -122,11 +123,10 @@ const About: React.FC = () => {
               viewport={{ once: true }}
             >
               <p>
-                Currently seeking frontend developer opportunities where I can contribute to
-                meaningful products, keep learning, and grow within a strong team environment.
+                {tr('Currently seeking frontend developer opportunities where I can contribute to meaningful products, keep learning, and grow within a strong team environment.')}
               </p>
               <Button variant="primary" icon={Coffee} href="#contact">
-                Let&apos;s Connect
+                {tr("Let's Connect")}
               </Button>
             </motion.div>
           </div>
@@ -141,7 +141,7 @@ const About: React.FC = () => {
             >
               {[
                 {
-                  label: 'Core Technologies',
+                  label: tr("Core Technologies"),
                   cls: 'core',
                   icons: [
                     { cls: 'fab fa-react', name: 'React' },
@@ -151,7 +151,7 @@ const About: React.FC = () => {
                   ],
                 },
                 {
-                  label: 'Development Tools',
+                  label: tr("Development Tools"),
                   cls: 'tools',
                   icons: [
                     { cls: 'fab fa-git-alt', name: 'Git' },
@@ -161,7 +161,7 @@ const About: React.FC = () => {
                   ],
                 },
                 {
-                  label: 'Backend & Continuing Development',
+                  label: tr("Backend & Continuing Development"),
                   cls: 'learning',
                   icons: [
                     { cls: 'fab fa-node-js', name: 'Node.js / Express' },

@@ -1,4 +1,6 @@
 'use client'
+import { useLanguage } from './LanguageProvider'
+import { frenchCopy } from '@/lib/frenchCopy'
 
 import { motion } from 'framer-motion'
 import { experiences } from '@/data/portfolioData'
@@ -22,6 +24,9 @@ const itemVariants = {
 }
 
 const Experience: React.FC = () => {
+ const {language}=useLanguage()
+ const tr=(value:string)=>language==='fr'?(frenchCopy[value]??value):value
+
   return (
     <section id="experience" className="experience">
       <div className="container">
@@ -32,7 +37,7 @@ const Experience: React.FC = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          Professional Experience
+          {tr('Professional Experience')}
         </motion.h2>
 
         <motion.div
@@ -49,10 +54,10 @@ const Experience: React.FC = () => {
               variants={itemVariants}
               whileHover={{ x: 10 }}
             >
-              <div className="timeline-date">{exp.period}</div>
+              <div className="timeline-date">{tr(exp.period)}</div>
               <div className="timeline-content">
-                <h3>{exp.position}</h3>
-                <span className="company">{exp.company}</span>
+                <h3>{tr(exp.position)}</h3>
+                <span className="company">{tr(exp.company)}</span>
                 <ul>
                   {exp.description.map((item, idx) => (
                     <motion.li
@@ -62,7 +67,7 @@ const Experience: React.FC = () => {
                       transition={{ delay: idx * 0.1 }}
                       viewport={{ once: true }}
                     >
-                      {item}
+                      {tr(item)}
                     </motion.li>
                   ))}
                 </ul>
