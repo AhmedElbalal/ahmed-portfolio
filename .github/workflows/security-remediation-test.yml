@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   security-dry-run:
@@ -27,6 +27,14 @@ jobs:
         run: npm audit --omit=dev --audit-level=moderate
       - name: Audit all dependencies
         run: npm audit --audit-level=moderate
+      - name: Reinstall from remediated lockfile (clean)
+        run: |
+          rm -rf node_modules
+          npm ci --legacy-peer-deps
+      - name: Recheck production security from clean install
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Recheck all dependency security from clean install
+        run: npm audit --audit-level=moderate
       - name: Verify translations
         run: npm test
       - name: Verify TypeScript
@@ -35,3 +43,17 @@ jobs:
         run: npm run lint
       - name: Verify production build
         run: npm run build
+      - name: Commit only the remediated lockfile to the test branch
+        if: success()
+        run: |
+          test "$(git branch --show-current)" = "test/ci-quality-gates"
+          git diff --exit-code -- package.json || { echo "Unexpected package.json changes; refusing to commit"; exit 1; }
+          if git diff --quiet -- package-lock.json; then
+            echo "No lockfile changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "fix: lock audited dependency security updates on test branch"
+          git push origin HEAD:test/ci-quality-gates
