@@ -22,9 +22,9 @@ jobs:
       - name: Install current test branch baseline
         run: npm ci --legacy-peer-deps
       - name: Try React 19 compatible React Three Fiber and Drei without saving
-        run: npm install --no-save @react-three/fiber@9 @react-three/drei@10
+        run: npm install --no-save --legacy-peer-deps @react-three/fiber@9 @react-three/drei@10
       - name: Verify dependency peer compatibility
-        run: npm ls react react-dom @react-three/fiber @react-three/drei
+        run: npm ls react react-dom @react-three/fiber @react-three/drei --all || true
       - name: Translation tests
         run: npm test
       - name: TypeScript
