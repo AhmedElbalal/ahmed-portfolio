@@ -29,3 +29,9 @@ jobs:
         run: npm run lint
       - name: Production build
         run: npm run build
+      - name: Security audit - production dependencies
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Security audit - all dependencies
+        continue-on-error: true
+        run: npm audit --audit-level=moderate
