@@ -35,3 +35,25 @@ jobs:
       - name: Security audit - all dependencies
         continue-on-error: true
         run: npm audit --audit-level=moderate
+
+  next16-compatibility:
+    name: Next.js 16 compatibility experiment (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked baseline
+        run: npm ci
+      - name: Test newer Next.js and React without committing dependency changes
+        run: npm install --no-save --legacy-peer-deps next@16.4.6 react@19 react-dom@19 eslint-config-next@16.4.6
+      - name: Translation unit tests
+        run: npm test
+      - name: TypeScript compatibility
+        run: npx tsc --noEmit
+      - name: Production build compatibility
+        run: npm run build
