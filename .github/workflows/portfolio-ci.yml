@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Translation unit tests
         run: npm test
       - name: TypeScript
@@ -48,7 +48,7 @@ jobs:
           node-version: '22'
           cache: npm
       - name: Install locked baseline
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Test newer Next.js and React without committing dependency changes
         run: npm install --no-save --legacy-peer-deps next@16.4.6 react@19 react-dom@19 eslint-config-next@16.4.6
       - name: Translation unit tests
